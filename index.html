@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ApruebaKP — Prepara la Kenntnisprüfung en español</title>
+<meta name="description" content="El primer banco de preguntas para la Kenntnisprüfung con explicaciones clínicas en español y la terminología alemana del examen. Lista de espera abierta — lanzamiento para la ola del 1 de noviembre de 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%230E7C7B'/%3E%3Cpath d='M13 20.5l5 5 9-11' stroke='%23FFFFFF' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#FAFBFC;--card:#FFFFFF;--ink:#122023;--ink2:#3E5257;--ink3:#6B7F84;
+    --teal:#0E7C7B;--teal-d:#0A5B5A;--teal-t:#E3F2F1;
+    --amber:#B7791F;--amber-t:#FDF3E3;
+    --line:#DCE4E6;--ok:#2F7D56;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  a{color:var(--teal-d)}
+
+  header{padding:18px 0;border-bottom:1px solid var(--line);background:var(--card)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+  .brand svg{width:30px;height:30px;flex:0 0 auto}
+  .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+
+  .hero{padding:44px 0 36px}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:var(--amber-t);color:var(--amber);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;margin-bottom:18px}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  h1{font-size:clamp(27px,6vw,40px);line-height:1.13;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+  h1 em{font-style:normal;color:var(--teal)}
+  .lede{font-size:17px;color:var(--ink2);margin:0 0 26px;max-width:36em}
+  .lede b{color:var(--ink)}
+
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;border-radius:8px;border:0;cursor:pointer;transition:.15s}
+  .btn:hover{background:var(--teal-d);transform:translateY(-1px)}
+  .cta .note{font-size:13px;color:var(--ink3);align-self:center}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 0}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
+  .fact .n{font-size:24px;font-weight:800;color:var(--teal-d);letter-spacing:-.01em}
+  .fact .t{font-size:13px;color:var(--ink2);margin-top:4px}
+  .fact .s{font-size:10.5px;color:var(--ink3);margin-top:6px;font-family:var(--mono)}
+  @media(max-width:620px){.facts{grid-template-columns:1fr}}
+
+  section{padding:36px 0 8px}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+  .sub{color:var(--ink3);font-size:14.5px;margin:0 0 20px}
+
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .how .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 16px;font-size:14px;color:var(--ink2)}
+  .how .step b{display:block;color:var(--ink);margin-bottom:4px;font-size:15px}
+  .how .step .no{font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:8px;display:block}
+  @media(max-width:620px){.how{grid-template-columns:1fr}}
+
+  details.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:0 0 12px;overflow:hidden}
+  details.q summary{padding:16px 18px;cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;gap:10px;align-items:baseline}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary .tag{flex:0 0 auto;font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--teal-d);background:var(--teal-t);padding:3px 8px;border-radius:5px}
+  details.q .body{padding:0 18px 18px;font-size:14.5px;color:var(--ink2)}
+  details.q .body .vig{margin:0 0 12px}
+  details.q .opts{list-style:none;margin:0 0 4px;padding:0}
+  details.q .opts li{padding:7px 12px;border:1px solid var(--line);border-radius:7px;margin:0 0 7px;font-size:14px}
+  details.q .exp{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  details.q .exp .ans{color:var(--ok);font-weight:700}
+  details.q .de{margin-top:10px;background:var(--teal-t);border-radius:7px;padding:10px 12px;font-size:13px}
+  details.q .de b{color:var(--teal-d)}
+  .q strong{color:var(--ink)}
+  .reveal-note{font-size:12.5px;color:var(--ink3);margin:14px 0 0}
+
+  .signup{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:30px 26px;margin:40px 0}
+  .signup h2{margin-top:0}
+  .signup p{font-size:14.5px;color:var(--ink2)}
+  .form-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+  .form-row input[type=email]{flex:1 1 240px;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans)}
+  .form-row input[type=email]:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+  .tiny{font-size:12px;color:var(--ink3)}
+  .msg-ok{display:none;background:var(--teal-t);color:var(--teal-d);font-weight:600;padding:12px 14px;border-radius:8px;margin-top:10px}
+
+  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;font-size:12px;color:var(--ink3)}
+  footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0E7C7B"/><path d="M13 20.5l5 5 9-11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>ApruebaKP<small>Kenntnisprüfung · preparación en español</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <span class="badge"><span class="dot"></span>Ley aprobada — en vigor el 1 de noviembre de 2026</span>
+    <h1>La Kenntnisprüfung será la vía por defecto. <em>Prepárala en tu idioma.</em></h1>
+    <p class="lede">Alemania aprobó en 2026 la ley que convierte la <b>Kenntnisprüfung</b> en la vía estándar de homologación para médicos formados fuera de la UE. Miles de médicos hispanohablantes pasarán por este examen — y <b>no existe ningún material de preparación en español</b>. Estamos construyéndolo: un banco de preguntas original, estilo examen estatal alemán (M3), con explicaciones clínicas en español y la terminología alemana que necesitas dominar el día del examen.</p>
+    <div class="cta">
+      <a class="btn" href="#lista">Únete a la lista de espera</a>
+      <span class="note">Gratis · acceso anticipado y precio fundador</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="facts">
+      <div class="fact">
+        <div class="n">01.11.2026</div>
+        <div class="t">La Kenntnisprüfung pasa a ser la vía por defecto para títulos de fuera de la UE.</div>
+        <div class="s">Bundestag 26.03.2026 · Bundesrat 08.05.2026</div>
+      </div>
+      <div class="fact">
+        <div class="n">~50 %</div>
+        <div class="t">suspende el primer intento — y el máximo son 3 intentos en total.</div>
+        <div class="s">Informe oficial 2019: 45–93 % según tribunal</div>
+      </div>
+      <div class="fact">
+        <div class="n">4–18 meses</div>
+        <div class="t">de espera por una fecha de examen según el Bundesland: tu ventana de preparación.</div>
+        <div class="s">Encuesta Marburger Bund 2025</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo funciona</h2>
+    <div class="how">
+      <div class="step"><span class="no">01</span><b>Casos clínicos estilo M3</b>Preguntas originales construidas sobre el catálogo público de contenidos del examen y las guías clínicas alemanas (AWMF).</div>
+      <div class="step"><span class="no">02</span><b>Explicación en español</b>Cada pregunta se explica en tu idioma: el razonamiento clínico primero, sin pelear con el alemán mientras aprendes.</div>
+      <div class="step"><span class="no">03</span><b>Terminología alemana del examen</b>Cada caso termina con los términos exactos en alemán que el tribunal espera oír — la transición completa, no una traducción.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prueba el formato — 8 preguntas de muestra</h2>
+    <p class="sub">Preguntas originales de ejemplo. Toca cada una para ver el caso, responde, y abre la explicación.</p>
+
+    <details class="q">
+      <summary><span class="tag">Cardiología</span>Dolor torácico en urgencias</summary>
+      <div class="body">
+        <p class="vig">Hombre de 58 años acude a urgencias con dolor torácico opresivo de 40 minutos, irradiado al brazo izquierdo, con sudoración. ECG: elevación del ST de 3 mm en V1–V4. El hospital dispone de hemodinámica. <strong>¿Cuál es la conducta prioritaria?</strong></p>
+        <ul class="opts"><li>A) Fibrinólisis inmediata</li><li>B) Coronariografía e ICP primaria</li><li>C) Prueba de esfuerzo al día siguiente</li><li>D) Ecocardiograma y observación</li><li>E) Anticoagulación y alta con cita en consulta</li></ul>
+        <div class="exp"><span class="ans">Respuesta: B.</span> Es un infarto con elevación del ST (STEMI) anterior. Con sala de hemodinámica disponible, la reperfusión de elección es la <em>ICP primaria</em> (objetivo ≤120 min desde el diagnóstico); la fibrinólisis queda para cuando la ICP no es alcanzable a tiempo.
+          <div class="de"><b>Términos para el examen:</b> der <b>ST-Hebungsinfarkt (STEMI)</b> · die <b>Herzkatheteruntersuchung</b> · die <b>primäre PCI</b> · die <b>Reperfusionstherapie</b> · der Brustschmerz = <b>Thoraxschmerz</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Cirugía</span>Dolor abdominal migratorio</summary>
+      <div class="body">
+        <p class="vig">Mujer de 24 años con dolor periumbilical que en 24 horas migró a fosa ilíaca derecha, febrícula de 37,9 °C, náuseas y dolor a la presión en el punto de McBurney con defensa localizada. Leucocitos 13.500/µl, PCR elevada. <strong>¿Cuál es el tratamiento de elección?</strong></p>
+        <ul class="opts"><li>A) Antibioterapia oral y control ambulatorio en 48 h</li><li>B) Apendicectomía (laparoscópica)</li><li>C) Colonoscopia urgente</li><li>D) Analgesia y dieta absoluta, reevaluar en una semana</li><li>E) TC abdominal y alta si no hay perforación</li></ul>
+        <div class="exp"><span class="ans">Respuesta: B.</span> Clínica y laboratorio típicos de apendicitis aguda. El estándar sigue siendo la apendicectomía, hoy preferentemente laparoscópica; el manejo antibiótico exclusivo se reserva para casos seleccionados no complicados y no es la respuesta esperada ante un cuadro típico.
+          <div class="de"><b>Términos para el examen:</b> die <b>akute Appendizitis</b> · der <b>McBurney-Punkt</b> · die <b>Abwehrspannung</b> (defensa) · die <b>laparoskopische Appendektomie</b> · die Fosa ilíaca derecha = <b>rechter Unterbauch</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Urgencias</span>Reacción tras amoxicilina</summary>
+      <div class="body">
+        <p class="vig">Paciente de 35 años desarrolla, minutos después de una dosis de amoxicilina, urticaria generalizada, edema labial, disnea con sibilancias y TA 82/50 mmHg. <strong>¿Cuál es la primera medida farmacológica?</strong></p>
+        <ul class="opts"><li>A) Antihistamínico intravenoso</li><li>B) Corticoide intravenoso</li><li>C) Adrenalina intramuscular en cara anterolateral del muslo</li><li>D) Salbutamol inhalado</li><li>E) Suero fisiológico y observación</li></ul>
+        <div class="exp"><span class="ans">Respuesta: C.</span> Es una anafilaxia (afectación cutánea + respiratoria + hipotensión). El tratamiento de primera línea es la <em>adrenalina IM</em> (0,3–0,5 mg en el muslo, repetible cada 5–10 min); antihistamínicos y corticoides son adyuvantes, nunca sustituyen a la adrenalina.
+          <div class="de"><b>Términos para el examen:</b> die <b>Anaphylaxie</b> · das <b>Adrenalin intramuskulär</b> · der <b>anaphylaktische Schock</b> · die Sibilancias = <b>Giemen</b> · die disnea = <b>Dyspnoe / Atemnot</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Derecho médico 🇩🇪</span>Consentimiento la mañana de la cirugía</summary>
+      <div class="body">
+        <p class="vig">Un paciente será intervenido de una hernia inguinal programada. El cirujano le entrega el formulario de consentimiento y le informa de los riesgos <em>por primera vez</em> la misma mañana de la operación, ya premedicado. El paciente firma. <strong>¿Cómo se valora esta información al paciente (Aufklärung) según el derecho alemán?</strong></p>
+        <ul class="opts"><li>A) Válida: el paciente firmó el formulario</li><li>B) Válida: en cirugía programada basta cualquier momento previo</li><li>C) Inválida como regla: en intervenciones programadas la información debe darse con antelación suficiente (rechtzeitig) para poder sopesar la decisión</li><li>D) Solo inválida si surge una complicación</li><li>E) Innecesaria: la indicación quirúrgica la cubre</li></ul>
+        <div class="exp"><span class="ans">Respuesta: C.</span> El §630e del BGB exige que la Aufklärung sea <em>oportuna (rechtzeitig)</em>: en cirugía electiva, generalmente el día anterior o antes — nunca bajo premedicación. Una firma no subsana una información tardía; sin Aufklärung válida, el consentimiento (Einwilligung) es inválido. Este tipo de pregunta "de sistema alemán" es la que más falla quien estudió con materiales de su país.
+          <div class="de"><b>Términos para el examen:</b> die <b>Aufklärungspflicht</b> · die <b>Einwilligung</b> · <b>rechtzeitig</b> · der <b>Behandlungsvertrag</b> (§630a BGB) · la cirugía programada = <b>elektiver Eingriff</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Neumología</span>¿Ingreso o tratamiento ambulatorio?</summary>
+      <div class="body">
+        <p class="vig">Mujer de 71 años con neumonía adquirida en la comunidad. Consciente y orientada, FR 22/min, TA 128/76 mmHg, sin otros criterios de gravedad. <strong>Según el score CRB-65 usado en Alemania, ¿cuál es la conducta?</strong></p>
+        <ul class="opts"><li>A) CRB-65 = 0 → ambulatorio</li><li>B) CRB-65 = 1 (edad ≥65) → valorar ingreso / vigilancia estrecha</li><li>C) CRB-65 = 2 → UCI directa</li><li>D) El CRB-65 no aplica en mayores de 70 años</li><li>E) Ingreso solo si la radiografía muestra derrame</li></ul>
+        <div class="exp"><span class="ans">Respuesta: B.</span> CRB-65: Confusión, FR ≥30, TA &lt;90/≤60, edad ≥65 — un punto por ítem. Esta paciente puntúa 1 solo por edad: la guía alemana (S3-Leitlinie) recomienda valorar el ingreso o asegurar control estrecho, no el alta simple. Conocer los scores que Alemania usa (CRB-65 y no otros) marca la diferencia en el examen.
+          <div class="de"><b>Términos para el examen:</b> die <b>ambulant erworbene Pneumonie (CAP)</b> · der <b>CRB-65-Score</b> · die <b>stationäre Aufnahme</b> · la frecuencia respiratoria = <b>Atemfrequenz</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Angiología</span>Pierna hinchada tras un vuelo</summary>
+      <div class="body">
+        <p class="vig">Hombre de 45 años, tras un vuelo de 11 horas, presenta edema unilateral de pantorrilla derecha con dolor a la palpación y aumento del perímetro &gt;3 cm respecto a la contralateral. <strong>¿Cuál es la actitud diagnóstica correcta?</strong></p>
+        <ul class="opts"><li>A) Dímero D; si es negativo con probabilidad alta, se descarta</li><li>B) Estimar probabilidad (score de Wells) y confirmar con ecografía de compresión</li><li>C) Flebografía como primera prueba</li><li>D) TC de tórax urgente</li><li>E) Vendaje compresivo y control en una semana</li></ul>
+        <div class="exp"><span class="ans">Respuesta: B.</span> Con probabilidad clínica alta (Wells ≥2) se va directamente a la <em>ecografía de compresión</em>; el dímero D sirve para excluir en probabilidad baja/intermedia, no para descartar cuando la sospecha es alta. Confirmada la TVP: anticoagulación terapéutica (habitualmente un DOAK).
+          <div class="de"><b>Términos para el examen:</b> die <b>tiefe Beinvenenthrombose (TVT)</b> · die <b>Kompressionssonographie</b> · die <b>D-Dimere</b> · die <b>Antikoagulation</b> · el edema de pantorrilla = <b>Wadenschwellung</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Diabetología</span>Temblor y sudoración en tratamiento con insulina</summary>
+      <div class="body">
+        <p class="vig">Paciente diabético tipo 1, consciente y colaborador, presenta temblor, sudoración y taquicardia. Glucemia capilar: 48 mg/dl. <strong>¿Cuál es la primera medida?</strong></p>
+        <ul class="opts"><li>A) Glucosa oral de acción rápida (15–20 g)</li><li>B) Glucagón intramuscular</li><li>C) Glucosa al 40 % intravenosa</li><li>D) Suspender la insulina y observar</li><li>E) Bebida isotónica y caminar</li></ul>
+        <div class="exp"><span class="ans">Respuesta: A.</span> Hipoglucemia sintomática en paciente <em>consciente y capaz de tragar</em>: glucosa oral rápida (15–20 g) y control a los 15 minutos. Glucagón IM o glucosa IV se reservan para el paciente inconsciente o incapaz de ingerir.
+          <div class="de"><b>Términos para el examen:</b> die <b>Hypoglykämie</b> · der <b>Traubenzucker</b> (glucosa oral) · <b>bewusstseinsklar</b> (consciente) · la glucemia capilar = <b>kapilläre Blutzuckermessung</b></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="q">
+      <summary><span class="tag">Salud pública 🇩🇪</span>Sospecha de sarampión en la consulta</summary>
+      <div class="body">
+        <p class="vig">En su consulta atiende a un niño de 6 años con fiebre, exantema maculopapular cefalocaudal y manchas de Koplik. Usted <em>sospecha</em> sarampión, pendiente de confirmación serológica. <strong>¿Qué obligación legal tiene en Alemania?</strong></p>
+        <ul class="opts"><li>A) Ninguna hasta la confirmación de laboratorio</li><li>B) Notificación al Gesundheitsamt ya ante la sospecha, por nombre, en 24 horas</li><li>C) Notificación anónima mensual</li><li>D) Solo notificar si el paciente no está vacunado</li><li>E) Informar únicamente al pediatra de cabecera</li></ul>
+        <div class="exp"><span class="ans">Respuesta: B.</span> Según la Infektionsschutzgesetz (IfSG, §6), el sarampión es de declaración obligatoria <em>ya ante la sospecha</em>, nominal y sin demora (en 24 h) al Gesundheitsamt. Las obligaciones de notificación alemanas son un clásico del examen que no aparece en los materiales de otros países.
+          <div class="de"><b>Términos para el examen:</b> die <b>Meldepflicht</b> · das <b>Infektionsschutzgesetz (IfSG)</b> · das <b>Gesundheitsamt</b> · <b>namentliche Meldung bei Verdacht</b> · el sarampión = <b>Masern</b></div>
+        </div>
+      </div>
+    </details>
+
+    <p class="reveal-note">El producto completo: cientos de casos como estos, organizados por especialidad, con seguimiento de tus fallos — construido para la nueva Kenntnisprüfung estandarizada de 2026/27.</p>
+  </section>
+
+  <section class="signup" id="lista">
+    <h2>Lista de espera — lanzamiento para la ola del 1 de noviembre</h2>
+    <p>Déjanos tu correo y te avisamos cuando abramos. Los primeros 100 inscritos tendrán <b>acceso anticipado y precio fundador</b> (el precio de lanzamiento rondará los 19 €/mes — menos que un libro de casos).</p>
+    <form id="wl-form">
+      <div class="form-row">
+        <input type="email" id="wl-email" name="email" required placeholder="tu@correo.com" autocomplete="email" aria-label="Tu correo electrónico">
+        <button class="btn" type="submit">Apúntame</button>
+      </div>
+      <p class="tiny">Tu correo se usa únicamente para avisarte del lanzamiento. Sin spam, sin cookies, baja con un clic.</p>
+      <div class="msg-ok" id="wl-ok">✓ ¡Listo! Te avisaremos en cuanto abramos el acceso anticipado.</div>
+    </form>
+  </section>
+
+  <footer>
+    <p><b>ApruebaKP</b> es un proyecto independiente de preparación. No está afiliado a las autoridades alemanas, a los Landesprüfungsämter ni a ningún organismo examinador. Todas las preguntas son originales, elaboradas a partir de fuentes públicas (catálogo oficial de contenidos del examen estatal y guías clínicas AWMF). El material de muestra es orientativo y no sustituye el juicio clínico.</p>
+    <p>Datos del marco legal: ley aprobada por el Bundestag el 26.03.2026 y por el Bundesrat el 08.05.2026, en vigor el 01.11.2026 (la vía documental de equivalencia se mantiene como opción a solicitar). Esta página no usa cookies ni rastreadores.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  /* Waitlist → Google Form (wire before publishing):
+     FORM_ACTION = "https://docs.google.com/forms/d/e/<FORM_ID>/formResponse"
+     ENTRY_ID    = "entry.<NUMBER>"  (the email field's entry id)              */
+  var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSe3yQkcQNN2zaliiHrPPxbK-xY_bTeZ-WIgHVdYJ6oHPXCkPg/formResponse";
+  var ENTRY_ID    = "entry.1273537148";
+
+  var form = document.getElementById("wl-form");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var email = document.getElementById("wl-email").value.trim();
+    if(!email) return;
+    if(FORM_ACTION && ENTRY_ID){
+      var data = new FormData();
+      data.append(ENTRY_ID, email);
+      fetch(FORM_ACTION, {method:"POST", mode:"no-cors", body:data}).finally(showOk);
+    } else {
+      showOk(); /* placeholder until the form is wired */
+    }
+    function showOk(){
+      document.getElementById("wl-ok").style.display = "block";
+      form.querySelector("button").disabled = true;
+      document.getElementById("wl-email").disabled = true;
+    }
+  });
+})();
+</script>
+</body>
+</html>
