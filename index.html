@@ -5,89 +5,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ApruebaKP — Prepara la Kenntnisprüfung en español</title>
 <meta name="description" content="El primer banco de preguntas para la Kenntnisprüfung con explicaciones clínicas en español y la terminología alemana del examen. Pon a prueba tu nivel con 8 casos y únete a la lista de espera — lanzamiento para la ola del 1 de noviembre de 2026.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%230E7C7B'/%3E%3Cpath d='M13 20.5l5 5 9-11' stroke='%23FFFFFF' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18.5' fill='%230B1F22'/%3E%3Cpath d='M6 21h7l3-8 5 15 4-10 2 3h7' stroke='%233FD0A4' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#FAFBFC;--card:#FFFFFF;--ink:#122023;--ink2:#3E5257;--ink3:#6B7F84;
+    --night:#0B1F22;--night2:#0E2A2E;--panel:#10262A;--bezel:#0A171A;
+    --pulse:#3FD0A4;--pulse-dim:#1E6B57;--cyan:#4ED8C8;
+    --bg:#F4F7F6;--card:#FFFFFF;--ink:#122023;--ink2:#3E5257;--ink3:#6B7F84;
     --teal:#0E7C7B;--teal-d:#0A5B5A;--teal-t:#E3F2F1;
-    --amber:#B7791F;--amber-t:#FDF3E3;
+    --amber:#E5A83B;--amber-d:#B7791F;--amber-t:#FDF3E3;
     --line:#DCE4E6;--ok:#2F7D56;--ok-t:#E5F3EC;--bad:#B3423A;--bad-t:#FBEAE8;
+    --c-cardio:#C0453C;--c-ciru:#B7791F;--c-urg:#C2412F;--c-derecho:#3B5BA5;--c-neumo:#0E7C7B;--c-angio:#7A4BA5;--c-diab:#2F7D56;--c-salud:#3B5BA5;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+    background:var(--bg);
+    background-image:
+      linear-gradient(rgba(14,124,123,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(14,124,123,.05) 1px,transparent 1px),
+      linear-gradient(rgba(14,124,123,.028) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(14,124,123,.028) 1px,transparent 1px);
+    background-size:110px 110px,110px 110px,22px 22px,22px 22px}
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px}
   a{color:var(--teal-d)}
 
-  header{padding:18px 0;border-bottom:1px solid var(--line);background:var(--card)}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
-  .brand svg{width:30px;height:30px;flex:0 0 auto}
-  .brand .mark{animation:drawpop .9s cubic-bezier(.2,1.4,.4,1) both}
-  @keyframes drawpop{from{transform:scale(.4) rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
-  .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+  /* ======= MONITOR (hero) ======= */
+  .monitor{background:linear-gradient(168deg,var(--night) 0%,var(--night2) 70%,#0C2226 100%);color:#EAF4F1;position:relative;overflow:hidden}
+  .monitor::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+  .mhead{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px}
+  .brand svg{width:34px;height:34px;flex:0 0 auto}
+  .brand small{display:block;font-weight:500;font-size:11px;color:#7FA39B;letter-spacing:.06em}
+  .sys{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--pulse);display:flex;align-items:center;gap:8px}
+  .sys .led{width:8px;height:8px;border-radius:50%;background:var(--pulse);box-shadow:0 0 8px var(--pulse);animation:led 1.1s ease-in-out infinite}
+  @keyframes led{0%,100%{opacity:1}50%{opacity:.25}}
 
-  .hero{padding:40px 0 34px}
-  .badge{display:inline-flex;align-items:center;gap:7px;background:var(--amber-t);color:var(--amber);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;margin-bottom:18px}
-  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:blink 1.6s ease-in-out infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-  h1{font-size:clamp(27px,6vw,40px);line-height:1.13;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
-  h1 em{font-style:normal;color:var(--teal)}
-  .lede{font-size:17px;color:var(--ink2);margin:0 0 22px;max-width:36em}
-  .lede b{color:var(--ink)}
+  .hero{padding:44px 0 0;position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(229,168,59,.12);border:1px solid rgba(229,168,59,.4);color:var(--amber);font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:99px;margin-bottom:20px;font-family:var(--mono)}
+  h1{font-size:clamp(29px,6.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:800;color:#fff;text-wrap:balance}
+  h1 em{font-style:normal;color:var(--pulse);text-shadow:0 0 26px rgba(63,208,164,.45)}
+  .lede{font-size:16.5px;color:#A9C3BC;margin:0 0 8px;max-width:37em}
+  .lede b{color:#fff}
 
-  /* countdown */
-  .count{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:0 0 26px}
-  .count .cell{background:var(--ink);color:#fff;border-radius:10px;padding:10px 0 8px;text-align:center;flex:1 1 70px;max-width:110px}
-  .count .cell b{display:block;font-size:clamp(22px,5vw,30px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
-  .count .cell span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
-  .count .lab{flex:1 1 100%;font-size:12.5px;color:var(--ink3);font-family:var(--mono)}
-  .count .cell.tick b{animation:tickpop .35s ease}
-  @keyframes tickpop{0%{transform:translateY(-3px);opacity:.4}100%{transform:none;opacity:1}}
+  /* ECG strip */
+  .ecg{position:relative;margin:26px -20px 0;height:110px;overflow:hidden}
+  .ecg svg{position:absolute;inset:0;width:200%;height:100%;animation:sweep 7s linear infinite}
+  .ecg path{fill:none;stroke:var(--pulse);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;
+    filter:drop-shadow(0 0 6px rgba(63,208,164,.85))}
+  .ecg .grid{position:absolute;inset:0;background:
+    linear-gradient(rgba(63,208,164,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(63,208,164,.07) 1px,transparent 1px);background-size:22px 22px}
+  @keyframes sweep{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  .cta{display:flex;gap:10px;flex-wrap:wrap}
-  .btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 26px;border-radius:8px;border:0;cursor:pointer;transition:.15s}
-  .btn:hover{background:var(--teal-d);transform:translateY(-1px)}
-  .btn.ghost{background:var(--teal-t);color:var(--teal-d)}
-  .cta .note{font-size:13px;color:var(--ink3);align-self:center}
+  /* countdown = monitor readout */
+  .vitals{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;padding:20px 0 30px;position:relative;z-index:1}
+  .vcell{flex:1 1 80px;max-width:130px;background:var(--bezel);border:1px solid rgba(63,208,164,.22);border-radius:10px;text-align:center;padding:12px 0 9px;position:relative;overflow:hidden}
+  .vcell::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 0%,rgba(63,208,164,.13),transparent 70%)}
+  .vcell b{display:block;font-family:var(--mono);font-size:clamp(26px,6vw,38px);font-weight:700;color:var(--pulse);text-shadow:0 0 14px rgba(63,208,164,.55);font-variant-numeric:tabular-nums;line-height:1.05}
+  .vcell span{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#6E958B}
+  .vcell.tick b{animation:tickpop .32s ease}
+  @keyframes tickpop{0%{transform:translateY(-3px);opacity:.35}100%{transform:none;opacity:1}}
+  .vlab{flex:1 1 100%;font-family:var(--mono);font-size:12px;color:#7FA39B;margin-top:-6px}
+  .vlab b{color:var(--amber);font-weight:600}
 
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 0}
-  .fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 16px}
-  .fact .n{font-size:24px;font-weight:800;color:var(--teal-d);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .fact .t{font-size:13px;color:var(--ink2);margin-top:4px}
-  .fact .s{font-size:10.5px;color:var(--ink3);margin-top:6px;font-family:var(--mono)}
-  @media(max-width:620px){.facts{grid-template-columns:1fr}}
+  .cta-hero{display:flex;gap:12px;flex-wrap:wrap;padding:0 0 46px;position:relative;z-index:1}
+  .btn{display:inline-block;background:var(--pulse);color:#06281F;text-decoration:none;font-weight:700;font-size:16px;padding:15px 28px;border-radius:9px;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s;box-shadow:0 6px 26px -8px rgba(63,208,164,.55)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(63,208,164,.7)}
+  .btn.beat{animation:heartbeat 2.4s ease-in-out infinite}
+  @keyframes heartbeat{0%,30%,100%{transform:scale(1)}6%{transform:scale(1.045)}12%{transform:scale(1)}18%{transform:scale(1.05)}}
+  .btn.ghost{background:transparent;color:var(--pulse);border:1px solid rgba(63,208,164,.5);box-shadow:none}
+  .btn.ghost:hover{background:rgba(63,208,164,.1)}
 
-  section{padding:36px 0 8px}
-  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+  /* ======= BODY ======= */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:-34px 0 0;position:relative;z-index:2}
+  .fact{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:11px;padding:18px 16px;box-shadow:0 14px 34px -22px rgba(11,31,34,.35)}
+  .fact .n{font-size:25px;font-weight:800;color:var(--teal-d);letter-spacing:-.01em;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+  .fact .t{font-size:13px;color:var(--ink2);margin-top:5px}
+  .fact .s{font-size:10.5px;color:var(--ink3);margin-top:7px;font-family:var(--mono)}
+  @media(max-width:620px){.facts{grid-template-columns:1fr;margin-top:-24px}}
+
+  section{padding:40px 0 8px}
+  .klabel{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .klabel::after{content:"";flex:1;height:1px;background:var(--line)}
+  h2{font-size:24px;letter-spacing:-.015em;margin:0 0 6px;font-weight:800}
   .sub{color:var(--ink3);font-size:14.5px;margin:0 0 20px}
 
-  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .how .step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 16px;font-size:14px;color:var(--ink2)}
-  .how .step b{display:block;color:var(--ink);margin-bottom:4px;font-size:15px}
-  .how .step .no{font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:8px;display:block}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .how .step{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:20px 18px;font-size:14px;color:var(--ink2);transition:transform .2s,box-shadow .2s}
+  .how .step:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(11,31,34,.3)}
+  .how .step b{display:block;color:var(--ink);margin-bottom:5px;font-size:15.5px}
+  .how .step .no{font-family:var(--mono);font-size:11px;color:var(--teal);margin-bottom:10px;display:block}
   @media(max-width:620px){.how{grid-template-columns:1fr}}
 
   /* quiz */
-  .q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 14px;padding:18px;transition:border-color .3s}
-  .q.done-ok{border-color:var(--ok)}
-  .q.done-bad{border-color:var(--bad)}
+  .q{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--qc,var(--teal));border-radius:12px;margin:0 0 14px;padding:18px;transition:border-color .3s,transform .2s,box-shadow .25s}
+  .q:not([data-done]):hover{transform:translateY(-2px);box-shadow:0 16px 34px -22px rgba(11,31,34,.35)}
+  .q.done-ok{border-color:var(--ok);border-left-color:var(--ok)}
+  .q.done-bad{border-color:var(--bad);border-left-color:var(--bad)}
   .qhead{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
-  .qhead .tag{flex:0 0 auto;font-family:var(--mono);font-size:10.5px;color:var(--teal-d);background:var(--teal-t);padding:3px 8px;border-radius:5px}
-  .qhead .qtitle{font-weight:700;font-size:15px}
+  .qhead .tag{flex:0 0 auto;font-family:var(--mono);font-size:10.5px;color:#fff;background:var(--qc,var(--teal));padding:3px 9px;border-radius:5px}
+  .qhead .qtitle{font-weight:700;font-size:15.5px}
   .q .vig{margin:0 0 14px;font-size:14.5px;color:var(--ink2)}
   .q .vig strong{color:var(--ink)}
   .opts{display:flex;flex-direction:column;gap:8px;margin:0}
-  .opts button{text-align:left;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
-  .opts button:hover:not(:disabled){border-color:var(--teal);background:var(--teal-t)}
-  .opts button:disabled{cursor:default;opacity:.92}
+  .opts button{text-align:left;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px 14px;cursor:pointer;transition:transform .12s,background .2s,border-color .2s}
+  .opts button:hover:not(:disabled){border-color:var(--teal);background:var(--teal-t);transform:translateX(3px)}
+  .opts button:disabled{cursor:default;opacity:.94}
   .opts button.correct{background:var(--ok-t);border-color:var(--ok);font-weight:600}
-  .opts button.correct::after{content:" ✓";color:var(--ok)}
+  .opts button.correct::after{content:" ✓";color:var(--ok);font-weight:800}
   .opts button.wrong{background:var(--bad-t);border-color:var(--bad);animation:shake .4s ease}
-  .opts button.wrong::after{content:" ✗";color:var(--bad)}
+  .opts button.wrong::after{content:" ✗";color:var(--bad);font-weight:800}
   @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
   .exp{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.7,.3,1);font-size:14.5px;color:var(--ink2)}
-  .exp.open{max-height:640px}
+  .exp.open{max-height:660px}
   .exp .inner{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
   .exp .verdict{font-weight:700}
   .exp .verdict.ok{color:var(--ok)}
@@ -96,39 +128,43 @@
   .exp .de b{color:var(--teal-d)}
 
   /* score chip + result */
-  .scorechip{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--ink);color:#fff;font-family:var(--mono);font-size:13px;font-weight:600;padding:10px 15px;border-radius:99px;box-shadow:0 8px 24px -8px rgba(18,32,35,.45);opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none}
+  .scorechip{position:fixed;right:14px;bottom:14px;z-index:30;background:var(--night);color:var(--pulse);font-family:var(--mono);font-size:13px;font-weight:700;padding:11px 16px;border-radius:99px;border:1px solid rgba(63,208,164,.35);box-shadow:0 8px 24px -8px rgba(11,31,34,.6),0 0 12px rgba(63,208,164,.15);opacity:0;transform:translateY(14px);transition:.3s;pointer-events:none}
   .scorechip.show{opacity:1;transform:none}
   .scorechip .pop{display:inline-block;animation:tickpop .3s ease}
-  .result{display:none;background:var(--ink);color:#fff;border-radius:14px;padding:26px 24px;margin:6px 0 0;align-items:center;gap:22px}
+  .result{display:none;background:linear-gradient(160deg,var(--night),var(--night2));color:#fff;border:1px solid rgba(63,208,164,.25);border-radius:14px;padding:28px 26px;margin:8px 0 0;align-items:center;gap:24px}
   .result.show{display:flex;animation:rise .5s cubic-bezier(.2,.8,.3,1) both}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .ring{flex:0 0 92px;width:92px;height:92px;transform:rotate(-90deg)}
-  .ring .track{fill:none;stroke:rgba(255,255,255,.15);stroke-width:9}
-  .ring .bar{fill:none;stroke:#3FD0A4;stroke-width:9;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.3,1)}
-  .ringtxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;transform:none}
-  .ringwrap{position:relative;flex:0 0 92px}
-  .result h3{margin:0 0 6px;font-size:19px}
-  .result p{margin:0 0 12px;font-size:14px;color:#B9C7C6}
-  .result .btn{background:#3FD0A4;color:#0A3A31}
+  .ringwrap{position:relative;flex:0 0 96px}
+  .ring{width:96px;height:96px;transform:rotate(-90deg)}
+  .ring .track{fill:none;stroke:rgba(255,255,255,.13);stroke-width:9}
+  .ring .bar{fill:none;stroke:var(--pulse);stroke-width:9;stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.7,.3,1);filter:drop-shadow(0 0 6px rgba(63,208,164,.7))}
+  .ringtxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:23px;font-family:var(--mono);color:var(--pulse)}
+  .result h3{margin:0 0 6px;font-size:20px}
+  .result p{margin:0 0 14px;font-size:14px;color:#A9C3BC}
   @media(max-width:560px){.result{flex-direction:column;text-align:center}}
 
-  .signup{background:var(--card);border:2px solid var(--teal);border-radius:14px;padding:30px 26px;margin:40px 0}
-  .signup h2{margin-top:0}
-  .signup p{font-size:14.5px;color:var(--ink2)}
-  .form-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
-  .form-row input[type=email]{flex:1 1 240px;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;font-family:var(--sans)}
-  .form-row input[type=email]:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-  .tiny{font-size:12px;color:var(--ink3)}
-  .msg-ok{display:none;background:var(--teal-t);color:var(--teal-d);font-weight:600;padding:12px 14px;border-radius:8px;margin-top:10px}
+  .signup{background:linear-gradient(160deg,var(--night),var(--night2));color:#fff;border-radius:16px;padding:34px 28px;margin:44px 0;position:relative;overflow:hidden}
+  .signup::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(rgba(63,208,164,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(63,208,164,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+  .signup h2{margin-top:0;color:#fff}
+  .signup p{font-size:14.5px;color:#A9C3BC;position:relative}
+  .signup p b{color:var(--pulse)}
+  .form-row{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px;position:relative}
+  .form-row input[type=email]{flex:1 1 240px;font-size:16px;padding:14px 15px;border:1px solid rgba(63,208,164,.35);background:rgba(255,255,255,.06);color:#fff;border-radius:9px;font-family:var(--sans)}
+  .form-row input[type=email]::placeholder{color:#6E958B}
+  .form-row input[type=email]:focus{outline:2px solid var(--pulse);border-color:var(--pulse)}
+  .tiny{font-size:12px;color:#6E958B;position:relative}
+  .msg-ok{display:none;background:rgba(63,208,164,.15);border:1px solid rgba(63,208,164,.4);color:var(--pulse);font-weight:600;padding:12px 14px;border-radius:9px;margin-top:10px;position:relative}
 
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
   .reveal.in{opacity:1;transform:none}
 
-  footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 44px;font-size:12px;color:var(--ink3)}
+  footer{border-top:1px solid var(--line);margin-top:10px;padding:26px 0 44px;font-size:12px;color:var(--ink3)}
   footer p{margin:0 0 8px}
 
   @media (prefers-reduced-motion:reduce){
-    .brand .mark,.badge .dot,.count .cell.tick b,.opts button.wrong,.result.show,.scorechip .pop{animation:none}
+    .sys .led,.vcell.tick b,.opts button.wrong,.result.show,.scorechip .pop,.btn.beat,.ecg svg{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
     .exp{transition:none}
     .ring .bar{transition:none}
@@ -137,35 +173,53 @@
 </head>
 <body>
 
-<header>
+<div class="monitor">
   <div class="wrap">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0E7C7B"/><path d="M13 20.5l5 5 9-11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div>ApruebaKP<small>Kenntnisprüfung · preparación en español</small></div>
+    <div class="mhead">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="#0A171A" stroke="#3FD0A4" stroke-width="1.4"/><path d="M6 21h7l3-8 5 15 4-10 2 3h7" stroke="#3FD0A4" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>ApruebaKP<small>Kenntnisprüfung · preparación en español</small></div>
+      </div>
+      <div class="sys"><span class="led"></span>EN CONSTRUCCIÓN · LISTA ABIERTA</div>
+    </div>
+
+    <div class="hero">
+      <span class="badge">⚖ LEY APROBADA · EN VIGOR 01.11.2026</span>
+      <h1>La Kenntnisprüfung será la vía por defecto. <em>Prepárala en tu idioma.</em></h1>
+      <p class="lede">Alemania aprobó en 2026 la ley que convierte la <b>Kenntnisprüfung</b> en la vía estándar para médicos formados fuera de la UE. Miles de médicos hispanohablantes pasarán por este examen — y <b>no existe ningún material de preparación en español</b>. Estamos construyéndolo.</p>
+    </div>
+
+    <div class="ecg" aria-hidden="true">
+      <div class="grid"></div>
+      <svg viewBox="0 0 1560 110" preserveAspectRatio="none">
+        <path d="M0,62 H95 L106,54 L117,62 H150 L158,66 L170,14 L182,88 L192,62 H225 L246,46 L266,62 H390
+                 L401,54 L412,62 H445 L453,66 L465,14 L477,88 L487,62 H520 L541,46 L561,62 H685
+                 L696,54 L707,62 H740 L748,66 L760,14 L772,88 L782,62 H815 L836,46 L856,62 H780 M780,62 H875
+                 L886,54 L897,62 H930 L938,66 L950,14 L962,88 L972,62 H1005 L1026,46 L1046,62 H1170
+                 L1181,54 L1192,62 H1225 L1233,66 L1245,14 L1257,88 L1267,62 H1300 L1321,46 L1341,62 H1465
+                 L1476,54 L1487,62 H1520 L1528,66 L1540,14 L1552,88 L1560,62"/>
+      </svg>
+    </div>
+
+    <div class="wrap-inner">
+      <div class="vitals" id="count" aria-label="Cuenta atrás hasta la entrada en vigor">
+        <div class="vcell"><b id="cd-d">—</b><span>días</span></div>
+        <div class="vcell"><b id="cd-h">—</b><span>horas</span></div>
+        <div class="vcell"><b id="cd-m">—</b><span>min</span></div>
+        <div class="vcell"><b id="cd-s">—</b><span>seg</span></div>
+        <div class="vlab">→ hasta que la nueva ley entre en vigor · <b>solicitudes antes del 30.09.2026 conservan la vía antigua</b></div>
+      </div>
+      <div class="cta-hero">
+        <a class="btn beat" href="#quiz">Pon a prueba tu nivel — 8 casos</a>
+        <a class="btn ghost" href="#lista">Ir a la lista de espera</a>
+      </div>
     </div>
   </div>
-</header>
+</div>
 
 <div class="wrap">
 
-  <section class="hero">
-    <span class="badge"><span class="dot"></span>Ley aprobada — en vigor el 1 de noviembre de 2026</span>
-    <h1>La Kenntnisprüfung será la vía por defecto. <em>Prepárala en tu idioma.</em></h1>
-    <p class="lede">Alemania aprobó en 2026 la ley que convierte la <b>Kenntnisprüfung</b> en la vía estándar de homologación para médicos formados fuera de la UE. Miles de médicos hispanohablantes pasarán por este examen — y <b>no existe ningún material de preparación en español</b>. Estamos construyéndolo.</p>
-    <div class="count" id="count" aria-label="Cuenta atrás hasta la entrada en vigor">
-      <div class="cell"><b id="cd-d">—</b><span>días</span></div>
-      <div class="cell"><b id="cd-h">—</b><span>horas</span></div>
-      <div class="cell"><b id="cd-m">—</b><span>min</span></div>
-      <div class="cell"><b id="cd-s">—</b><span>seg</span></div>
-      <span class="lab">hasta que la nueva ley entre en vigor (01.11.2026)</span>
-    </div>
-    <div class="cta">
-      <a class="btn" href="#quiz">Pon a prueba tu nivel — 8 casos</a>
-      <a class="btn ghost" href="#lista">Ir a la lista de espera</a>
-    </div>
-  </section>
-
-  <section class="reveal">
+  <section style="padding-top:0">
     <div class="facts">
       <div class="fact">
         <div class="n">01.11.2026</div>
@@ -186,20 +240,22 @@
   </section>
 
   <section class="reveal">
+    <div class="klabel">El método</div>
     <h2>Cómo funciona</h2>
     <div class="how">
-      <div class="step"><span class="no">01</span><b>Casos clínicos estilo M3</b>Preguntas originales construidas sobre el catálogo público de contenidos del examen y las guías clínicas alemanas (AWMF).</div>
-      <div class="step"><span class="no">02</span><b>Explicación en español</b>Cada pregunta se explica en tu idioma: el razonamiento clínico primero, sin pelear con el alemán mientras aprendes.</div>
-      <div class="step"><span class="no">03</span><b>Terminología alemana del examen</b>Cada caso termina con los términos exactos en alemán que el tribunal espera oír — la transición completa, no una traducción.</div>
+      <div class="step"><span class="no">01 — CASO</span><b>Casos clínicos estilo M3</b>Preguntas originales construidas sobre el catálogo público de contenidos del examen y las guías clínicas alemanas (AWMF).</div>
+      <div class="step"><span class="no">02 — RAZONA</span><b>Explicación en español</b>Cada pregunta se explica en tu idioma: el razonamiento clínico primero, sin pelear con el alemán mientras aprendes.</div>
+      <div class="step"><span class="no">03 — EXAMEN</span><b>Terminología alemana</b>Cada caso termina con los términos exactos en alemán que el tribunal espera oír — la transición completa, no una traducción.</div>
     </div>
   </section>
 
   <section id="quiz">
+    <div class="klabel">Demo interactiva</div>
     <h2>Pon a prueba tu nivel — 8 casos</h2>
     <p class="sub">Responde tocando una opción: corrección inmediata y explicación con la terminología alemana. Como en el producto final.</p>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Cardiología</span><span class="qtitle">Dolor torácico en urgencias</span></div>
+    <div class="q" data-q style="--qc:var(--c-cardio)">
+      <div class="qhead"><span class="tag">CARDIO</span><span class="qtitle">Dolor torácico en urgencias</span></div>
       <p class="vig">Hombre de 58 años acude a urgencias con dolor torácico opresivo de 40 minutos, irradiado al brazo izquierdo, con sudoración. ECG: elevación del ST de 3 mm en V1–V4. El hospital dispone de hemodinámica. <strong>¿Cuál es la conducta prioritaria?</strong></p>
       <div class="opts">
         <button>A) Fibrinólisis inmediata</button>
@@ -213,8 +269,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Cirugía</span><span class="qtitle">Dolor abdominal migratorio</span></div>
+    <div class="q" data-q style="--qc:var(--c-ciru)">
+      <div class="qhead"><span class="tag">CIRUGÍA</span><span class="qtitle">Dolor abdominal migratorio</span></div>
       <p class="vig">Mujer de 24 años con dolor periumbilical que en 24 horas migró a fosa ilíaca derecha, febrícula de 37,9 °C, náuseas y dolor a la presión en el punto de McBurney con defensa localizada. Leucocitos 13.500/µl, PCR elevada. <strong>¿Cuál es el tratamiento de elección?</strong></p>
       <div class="opts">
         <button>A) Antibioterapia oral y control ambulatorio en 48 h</button>
@@ -228,8 +284,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Urgencias</span><span class="qtitle">Reacción tras amoxicilina</span></div>
+    <div class="q" data-q style="--qc:var(--c-urg)">
+      <div class="qhead"><span class="tag">URGENCIAS</span><span class="qtitle">Reacción tras amoxicilina</span></div>
       <p class="vig">Paciente de 35 años desarrolla, minutos después de una dosis de amoxicilina, urticaria generalizada, edema labial, disnea con sibilancias y TA 82/50 mmHg. <strong>¿Cuál es la primera medida farmacológica?</strong></p>
       <div class="opts">
         <button>A) Antihistamínico intravenoso</button>
@@ -243,8 +299,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Derecho médico 🇩🇪</span><span class="qtitle">Consentimiento la mañana de la cirugía</span></div>
+    <div class="q" data-q style="--qc:var(--c-derecho)">
+      <div class="qhead"><span class="tag">DERECHO 🇩🇪</span><span class="qtitle">Consentimiento la mañana de la cirugía</span></div>
       <p class="vig">Un paciente será intervenido de una hernia inguinal programada. El cirujano le informa de los riesgos <em>por primera vez</em> la misma mañana de la operación, ya premedicado. El paciente firma. <strong>¿Cómo se valora esta información al paciente (Aufklärung) según el derecho alemán?</strong></p>
       <div class="opts">
         <button>A) Válida: el paciente firmó el formulario</button>
@@ -258,8 +314,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Neumología</span><span class="qtitle">¿Ingreso o tratamiento ambulatorio?</span></div>
+    <div class="q" data-q style="--qc:var(--c-neumo)">
+      <div class="qhead"><span class="tag">NEUMO</span><span class="qtitle">¿Ingreso o tratamiento ambulatorio?</span></div>
       <p class="vig">Mujer de 71 años con neumonía adquirida en la comunidad. Consciente y orientada, FR 22/min, TA 128/76 mmHg, sin otros criterios de gravedad. <strong>Según el score CRB-65 usado en Alemania, ¿cuál es la conducta?</strong></p>
       <div class="opts">
         <button>A) CRB-65 = 0 → ambulatorio</button>
@@ -273,8 +329,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Angiología</span><span class="qtitle">Pierna hinchada tras un vuelo</span></div>
+    <div class="q" data-q style="--qc:var(--c-angio)">
+      <div class="qhead"><span class="tag">ANGIO</span><span class="qtitle">Pierna hinchada tras un vuelo</span></div>
       <p class="vig">Hombre de 45 años, tras un vuelo de 11 horas, presenta edema unilateral de pantorrilla derecha con dolor a la palpación y aumento del perímetro &gt;3 cm respecto a la contralateral (probabilidad clínica alta). <strong>¿Cuál es la actitud diagnóstica correcta?</strong></p>
       <div class="opts">
         <button>A) Dímero D; si es negativo con probabilidad alta, se descarta</button>
@@ -288,8 +344,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Diabetología</span><span class="qtitle">Temblor y sudoración con insulina</span></div>
+    <div class="q" data-q style="--qc:var(--c-diab)">
+      <div class="qhead"><span class="tag">DIABETES</span><span class="qtitle">Temblor y sudoración con insulina</span></div>
       <p class="vig">Paciente diabético tipo 1, consciente y colaborador, presenta temblor, sudoración y taquicardia. Glucemia capilar: 48 mg/dl. <strong>¿Cuál es la primera medida?</strong></p>
       <div class="opts">
         <button data-c>A) Glucosa oral de acción rápida (15–20 g)</button>
@@ -303,8 +359,8 @@
       </div></div>
     </div>
 
-    <div class="q" data-q>
-      <div class="qhead"><span class="tag">Salud pública 🇩🇪</span><span class="qtitle">Sospecha de sarampión en la consulta</span></div>
+    <div class="q" data-q style="--qc:var(--c-salud)">
+      <div class="qhead"><span class="tag">SALUD PÚB. 🇩🇪</span><span class="qtitle">Sospecha de sarampión en la consulta</span></div>
       <p class="vig">En su consulta atiende a un niño de 6 años con fiebre, exantema maculopapular cefalocaudal y manchas de Koplik. Usted <em>sospecha</em> sarampión, pendiente de confirmación serológica. <strong>¿Qué obligación legal tiene en Alemania?</strong></p>
       <div class="opts">
         <button>A) Ninguna hasta la confirmación de laboratorio</button>
@@ -331,7 +387,7 @@
     </div>
   </section>
 
-  <section class="signup reveal" id="lista">
+  <section class="signup reveal" id="lista" style="padding:0">
     <h2>Lista de espera — lanzamiento para la ola del 1 de noviembre</h2>
     <p>Déjanos tu correo y te avisamos cuando abramos. Los primeros 100 inscritos tendrán <b>acceso anticipado y precio fundador</b> (el precio de lanzamiento rondará los 19 €/mes — menos que un libro de casos).</p>
     <form id="wl-form">
@@ -346,7 +402,7 @@
 
   <footer>
     <p><b>ApruebaKP</b> es un proyecto independiente de preparación. No está afiliado a las autoridades alemanas, a los Landesprüfungsämter ni a ningún organismo examinador. Todas las preguntas son originales, elaboradas a partir de fuentes públicas (catálogo oficial de contenidos del examen estatal y guías clínicas AWMF). El material de muestra es orientativo y no sustituye el juicio clínico.</p>
-    <p>Datos del marco legal: ley aprobada por el Bundestag el 26.03.2026 y por el Bundesrat el 08.05.2026, en vigor el 01.11.2026 (la vía documental de equivalencia se mantiene como opción a solicitar). Esta página no usa cookies ni rastreadores.</p>
+    <p>Datos del marco legal: ley aprobada por el Bundestag el 26.03.2026 y por el Bundesrat el 08.05.2026, en vigor el 01.11.2026 (la vía documental de equivalencia se mantiene como opción a solicitar; las solicitudes presentadas antes del 30.09.2026 conservan el procedimiento anterior). Esta página no usa cookies ni rastreadores.</p>
   </footer>
 
 </div>
@@ -426,6 +482,7 @@
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ onIn(e.target); io.unobserve(e.target); } }); }, {threshold:.2});
     reveals.forEach(function(el){ io.observe(el); });
   }
+  [].slice.call(document.querySelectorAll(".facts [data-count]")).forEach(countUp);
 
   /* ---- waitlist -> Google Form ---- */
   var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSe3yQkcQNN2zaliiHrPPxbK-xY_bTeZ-WIgHVdYJ6oHPXCkPg/formResponse";
